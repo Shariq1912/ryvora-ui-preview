@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Ryvora AE - Premium Lighting Solutions UAE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#221fe0",
+                        "primary-hover": "#1a18b0",
+                        "background-light": "#fcfdfd",
+                        "background-dark": "#0f171a",
+                        "charcoal": "#1a1f21",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "text-main-light": "#0f172a",
+                        "text-main-dark": "#f8fafc",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#334155",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+                        "display": ["'Plus Jakarta Sans'", "Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.375rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply font-sans bg-background-light dark:bg-background-dark text-charcoal dark:text-white antialiased overflow-x-hidden; }
+        }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-1 { font-variation-settings: 'FILL' 1; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Common Components ---
+
+        const Logo = ({ className = "size-9" }) => (
+            <div className={`flex items-center gap-3 text-charcoal dark:text-white`}>
+                <div className={`${className} text-primary`}>
+                    <svg className="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clipRule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fillRule="evenodd"></path>
+                        <path clipRule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fillRule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 className="text-xl font-extrabold leading-tight tracking-tight uppercase">Ryvora <span className="text-primary">AE</span></h2>
+            </div>
+        );
+
+        const Navbar = () => (
+            <header className="sticky top-0 z-50 w-full border-b border-gray-100 dark:border-white/10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm">
+                <div className="px-4 md:px-10 py-4 flex items-center justify-between max-w-[1280px] mx-auto w-full">
+                    <Link to="/"><Logo /></Link>
+                    <div className="flex items-center gap-10">
+                        <nav className="hidden md:flex items-center gap-9">
+                            <Link to="/" className="text-sm font-semibold leading-normal hover:text-primary transition-colors pb-1">Home</Link>
+                            <Link to="/about" className="text-sm font-medium leading-normal hover:text-primary transition-colors pb-1">About</Link>
+                            <Link to="/categories" className="text-sm font-medium leading-normal hover:text-primary transition-colors pb-1">Products</Link>
+                            <Link to="/contact" className="text-sm font-medium leading-normal hover:text-primary transition-colors pb-1">Contact</Link>
+                        </nav>
+                        <Link to="/contact" className="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+                            <span className="truncate">Request Quote</span>
+                        </Link>
+                    </div>
+                </div>
+            </header>
+        );
+
+        const Footer = () => (
+            <footer className="w-full bg-background-dark text-white pt-24 pb-12 border-t border-white/5 mt-auto">
+                <div className="px-4 md:px-10 max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-16">
+                    <div className="flex flex-col gap-8 md:col-span-1">
+                        <Logo className="size-7" />
+                        <p className="text-white/50 text-sm leading-relaxed max-w-[280px]">
+                            Illuminating the future of the UAE with sustainable, high-performance lighting solutions for every environment.
+                        </p>
+                        <div className="flex gap-4">
+                            <a className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-white/60 hover:text-primary hover:bg-white/10 transition-all" href="#"><svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg></a>
+                            <a className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-white/60 hover:text-primary hover:bg-white/10 transition-all" href="#"><svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-lg mb-6">Company</h3>
+                        <div class="flex flex-col gap-3">
+                            <Link to="/about" className="text-white/50 hover:text-primary transition-colors text-sm">About Us</Link>
+                            <Link to="/categories" className="text-white/50 hover:text-primary transition-colors text-sm">Our Projects</Link>
+                            <Link to="/contact" className="text-white/50 hover:text-primary transition-colors text-sm">Contact</Link>
+                            <Link to="/admin/login" className="text-white/50 hover:text-primary transition-colors text-sm">Admin Access</Link>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-lg mb-6">Products</h3>
+                        <div class="flex flex-col gap-3">
+                            <Link to="/categories" className="text-white/50 hover:text-primary transition-colors text-sm">Indoor Lighting</Link>
+                            <Link to="/categories" className="text-white/50 hover:text-primary transition-colors text-sm">Outdoor & Landscape</Link>
+                            <Link to="/categories" className="text-white/50 hover:text-primary transition-colors text-sm">Industrial & High-Bay</Link>
+                            <Link to="/categories" className="text-white/50 hover:text-primary transition-colors text-sm">Smart Controls</Link>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-lg mb-6">Contact Us</h3>
+                        <p class="text-white/50 text-sm mb-3">Sheikh Zayed Road, Dubai, UAE</p>
+                        <a class="text-primary text-sm font-bold hover:underline" href="mailto:info@ryvora.ae">info@ryvora.ae</a>
+                    </div>
+                </div>
+                <div class="mt-20 pt-8 border-t border-white/5 text-center px-4">
+                    <p class="text-white/20 text-xs font-medium tracking-widest uppercase">© 2024 RYVORA AE. ENGINEERED EXCELLENCE IN THE UAE.</p>
+                </div>
+            </footer>
+        );
+
+        // --- Pages ---
+
+        const HomePage = () => (
+            <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <main className="flex flex-col items-center w-full">
+                    <div className="w-full max-w-[1280px] px-4 md:px-10 py-8">
+                        <div className="@container">
+                            <div className="flex min-h-[600px] flex-col gap-8 bg-cover bg-center bg-no-repeat rounded-2xl items-center justify-center p-8 text-center relative overflow-hidden group shadow-2xl" style={{backgroundImage: 'linear-gradient(rgba(15, 23, 26, 0.4) 0%, rgba(15, 23, 26, 0.7) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZqJiz713XcNV3YheXyL4a0ZZ5YpNKzhOwXADGryeehVNL5vsnPa88siLBvvGtyerwUqs_C9pWoacX2Xd7SYJFnsqAIstmHMFNg1wnLzc46CkcKl0i2Ta3bUo4vbwYCAxyzeJX75hYrzkADIg8-CgtWFztW390mNv29VEbvfunK_lJUuNiGmLPZ4lJLLCr5dLlrO1yvvveXbAqSlRZqfZ5jnlDpN1-oD9iZ4-9cyo9FV5W8ogY6fGP2_7Z3qTl_rFhCEphZUrMub1F")'}}>
+                                <div className="flex flex-col gap-4 z-10 max-w-[850px]">
+                                    <span className="text-primary font-bold tracking-widest uppercase text-sm mb-2">Professional Lighting Experts</span>
+                                    <h1 className="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight drop-shadow-lg">Illuminating the <br/><span className="text-primary">UAE’s Skyline</span></h1>
+                                    <h2 className="text-white/90 text-lg md:text-xl font-medium leading-relaxed max-w-[650px] mx-auto mt-4">Premium electrical and lighting solutions engineered for residential elegance and commercial excellence in Dubai and beyond.</h2>
+                                </div>
+                                <div className="flex gap-4 z-10">
+                                    <Link to="/categories" className="flex cursor-pointer items-center justify-center rounded-lg h-14 px-10 bg-primary text-white text-base font-bold hover:bg-white hover:text-primary transition-all duration-300 shadow-xl shadow-primary/30">Explore Collections</Link>
+                                    <Link to="/about" className="flex cursor-pointer items-center justify-center rounded-lg h-14 px-10 bg-white/10 backdrop-blur-md text-white text-base font-bold hover:bg-white/20 transition-all duration-300 border border-white/30">View Projects</Link>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full max-w-[1100px] px-4 md:px-10 py-24 flex flex-col gap-16">
+                        <div class="flex flex-col gap-6 text-center">
+                            <h2 class="text-charcoal dark:text-white text-3xl md:text-5xl font-black leading-tight tracking-tight">Precision. Aesthetics. <span class="text-primary">Reliability.</span></h2>
+                            <p class="text-charcoal/70 dark:text-white/70 text-lg leading-relaxed max-w-[800px] mx-auto">Ryvora AE brings world-class lighting infrastructure to the Emirates, combining engineering precision with aesthetic excellence to transform spaces.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="flex flex-col gap-6 rounded-2xl border border-gray-100 dark:border-white/5 bg-white dark:bg-white/5 p-8 hover:shadow-xl transition-all hover:-translate-y-1">
+                                <div class="text-primary bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-[32px]">verified</span></div>
+                                <div class="flex flex-col gap-3">
+                                    <h3 class="text-charcoal dark:text-white text-xl font-bold">Engineering Precision</h3>
+                                    <p class="text-charcoal/60 dark:text-white/50 text-sm leading-relaxed">Certified standards for safety and maximum energy efficiency across all installations.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-6 rounded-2xl border border-gray-100 dark:border-white/5 bg-white dark:bg-white/5 p-8 hover:shadow-xl transition-all hover:-translate-y-1">
+                                <div class="text-primary bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-[32px]">lightbulb</span></div>
+                                <div class="flex flex-col gap-3">
+                                    <h3 class="text-charcoal dark:text-white text-xl font-bold">Design Aesthetics</h3>
+                                    <p class="text-charcoal/60 dark:text-white/50 text-sm leading-relaxed">Curated luxury fixtures designed to complement modern UAE architectural styles.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-6 rounded-2xl border border-gray-100 dark:border-white/5 bg-white dark:bg-white/5 p-8 hover:shadow-xl transition-all hover:-translate-y-1">
+                                <div class="text-primary bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-[32px]">shield</span></div>
+                                <div class="flex flex-col gap-3">
+                                    <h3 class="text-charcoal dark:text-white text-xl font-bold">Operational Reliability</h3>
+                                    <p class="text-charcoal/60 dark:text-white/50 text-sm leading-relaxed">Highly durable solutions engineered for the high-demand industrial sectors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const AboutPage = () => (
+            <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <main className="flex flex-col w-full">
+                    <div className="px-5 md:px-10 lg:px-40 flex flex-1 justify-center py-10">
+                        <div className="layout-content-container flex flex-col max-w-[960px] flex-1">
+                            <div className="flex min-h-[400px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-2xl items-center justify-center p-8 text-center shadow-2xl relative overflow-hidden" style={{backgroundImage: 'linear-gradient(rgba(15, 23, 26, 0.6), rgba(15, 23, 26, 0.85)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCH3xkTL5vFId7DEq-yyG62pDXiouPTqXkcbQ5mvucWeZcRcLoDsc-9AhDnlzEOwMrdvEUjczvcMVpiMuToUkVL6efhlYBhNxEEN-JsIFF8WTkAibQcz9Y3xPMIddn4Z6QT8ox725vbSWMsRn-cJpOLroxyaS6BeSJUXVEtvZIovOCiOW15Ktg07g9aXvg8EuoLhrDMqr7JZlqUVn5TYIgaFD3xM0JU6mVpCtK4pXqRLUjaWEbxX2jr0uSZUNi-giFVU2zMShM8o5iM")'}}>
+                                <div className="flex flex-col gap-4 z-10 max-w-[700px]">
+                                    <h1 className="text-white text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">Powering the Vision of <span className="text-primary">Tomorrow</span></h1>
+                                    <h2 className="text-gray-200 text-base font-medium leading-relaxed md:text-xl opacity-90">Ryvora AE is the UAE’s premier partner for professional lighting and electrical infrastructure.</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="px-5 md:px-10 lg:px-40 py-16 flex flex-1 justify-center bg-background-light dark:bg-background-dark">
+                        <div className="layout-content-container flex flex-col md:flex-row gap-12 px-4 items-center max-w-[960px] flex-1">
+                            <div className="flex flex-col gap-6 flex-1 text-left">
+                                <div className="w-12 h-1 bg-primary mb-2"></div>
+                                <h2 className="text-[#1a1c1d] dark:text-white tracking-tight text-[32px] font-extrabold leading-tight md:text-5xl">Our Mission</h2>
+                                <p className="text-gray-600 dark:text-gray-400 text-lg font-normal leading-relaxed">To empower the UAE market with sustainable, high-quality lighting solutions that blend innovation with reliability. We are committed to lighting up spaces that inspire and endure.</p>
+                            </div>
+                            <div className="flex-1 w-full">
+                                <div className="w-full aspect-[4/3] bg-center bg-no-repeat bg-cover rounded-2xl shadow-xl ring-1 ring-black/5" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAp5Xrvn68ZsxdUJ347TaxDTffmkduKxL-06Ys7ZmWS6sooT9Lduh6JF04m4SwrOoliCvfqsupJ9hmtC2aKEExjYl6BcbK5rOAPbkjkhRBVtg1xfKqxGspn7Tyhsfh4fLdGvfPIvhuEc4ipM5iAANQ1jxGXH8ibJiblGkRWvSzEIh532Gr-y7CpOSbOE_NwsZxFjVXrqkYjbyqQKdr9kw4P9ql7lBDwZxBFeoDiSu2ae4hPToZoFiwLFTQtDiICGSoXs1IDjfG1lkXj")'}}></div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const CategoriesPage = () => {
+            const categories = [
+                { id: 1, title: 'Residential Lighting', desc: 'Elegant fixtures, chandeliers, and ambient solutions for homes.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCGGrXcZy8v8fXL0wxI9DqnmB3ipcx4KYBol_CNFuh1dCle0znkIHUHfkHdv2pyPnL9tGZqS3_uEY6GB2IPGD7m1cTdmlaR5aY8Chdcv10pSRRQxP2EDoN-8uUmcWkWONIzqQ6FW0cXnSuIc8y2Q6Y7VnIQBzjOgSHRY-_rKM0watIQoveVvk-WwAXRADZe8t8Yub28lJbPawZaQzhha-ZGODvyYU0E13DPs6Jh7hu9E4LUGfxdaS7Ceo449CoNXEViQZ-0KaWsEJw0' },
+                { id: 2, title: 'Commercial & Industrial', desc: 'High-bay lights, office panels, and heavy-duty illumination.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB4jakHyeADOwhJEZsWbf_OpFpAJ_USRJJUMiJzu77Rz3jK0c815OPc_-NwzQWumZPz1VvOe_nDNoDmk_2yZoGNBcppLSWU6G1sg1kHE9gjcJZ3lZxqL8VjljiYY_ZOhxIvaIavhMVKgFhF0J1xqbZ3EXW8KRMRkvGKMZ8vgEjqSPHH9E-P6RboRlz_2zH0eW5RU7j1IzTpoN8AsL_ftzobFtqeSYEPtEChCxJ4Kgp4c0s0mXgg7qKePK6joIlor-AlerO02xzzeykX' },
+                { id: 3, title: 'Outdoor & Landscape', desc: 'Weatherproof solutions for gardens, facades, and streets.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCww2G1Ra8rnH2l6L08ZtW7CRypPByN0I0lR1aWoy9SifJKxosrMrjKob8MW65ekSWhta9wup-Epx_fOo1EIVntO-HJKkWm2Qj1iP_gV_l1l_nL93QA9vjPoDjLcthrZzssF6ehIs3qnZu9O4K0yCRWIvW_MNZf9rB7shjARwLvw9LOOAMZYJpFEMGTAl0UTyRUkzPa0wXpBdIrcIjJnCMoFQsAo5c1LxVgPW3X7pbwH2pwZKoUuFr1uX0JG5UCX6_OnUZjf7kTcvb1' },
+                { id: 4, title: 'Switches & Sockets', desc: 'Designer wiring accessories and modular switchgear.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuApiPo7zRajBQMF51qzf_fS7wb7CUHHgKsg7ZyuobbX5rwQiKzm8lvHXKl-zn6PXgPT7xPDUeApNBVZTzKjzualigMhMc3-Wb1pFwVIhcsfUTgHVZhalj2HZdTbuoJELjRLFgWGwK6gJYMN-iiJIDzKjiDAwx1-_UHsbZT8LAJVFuBaQjD2zvAbXRjnLLGoTrxAMebeHW4m0w-Nips9O_WLLlF11Q-vXxAeib7d7-7OVAXSWJEZtVFHAPaZSyJzziJ6oIZDz3xygdCM' },
+            ];
+            return (
+                <div className="flex flex-col min-h-screen">
+                    <Navbar />
+                    <main className="flex-grow mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-16">
+                        <div className="mb-12 space-y-4">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Product Catalog</div>
+                            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl text-text-main-light dark:text-text-main-dark">Excellence in <span className="text-primary">Lighting.</span></h1>
+                            <p className="text-lg text-gray-500 max-w-2xl">Discover our curated collection of professional electrical solutions and architectural lighting designed for the Middle Eastern landscape.</p>
+                        </div>
+                        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                            {categories.map(cat => (
+                                <Link key={cat.id} to="/products" className="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-surface-dark shadow-sm border border-border-light dark:border-border-dark transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+                                    <div className="aspect-[4/3] overflow-hidden">
+                                        <div className="h-full w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{backgroundImage: `url(${cat.img})`}}></div>
+                                    </div>
+                                    <div className="flex flex-1 flex-col justify-between p-6">
+                                        <div>
+                                            <h3 className="text-xl font-bold text-text-main-light dark:text-white group-hover:text-primary transition-colors">{cat.title}</h3>
+                                            <p className="mt-2 text-[15px] text-gray-500 line-clamp-2">{cat.desc}</p>
+                                        </div>
+                                        <div className="mt-6 flex items-center text-sm font-bold text-primary">
+                                            <span>EXPLORE CATEGORY</span>
+                                            <span className="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const ProductsPage = () => {
+            const products = [
+                { id: 1, name: 'Aura Pro 12', type: 'Recessed Adjustable Downlight', spec: '12W LED', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC4QucGeYCHiAatWJyNesnqzfJrv1hovwM_7qbmO1rKPCq4KxDdnKG4DxWT1sbu90cYIgukHO6vV9d0xP7R-6E_XtmKxUzSi6-NSL668io53ofLQp3r2uA5hORq0rPyQmQhBaODi9v1I1Lxz6TVp7RVxkgaFoQcXL87PaPkUGOeHQmuPABnNDCB4zUxn1tkbK6R-swPS0uW0rv5b4W5UCBGB2ZeiDWi4vPa_f-qp01-SQ1vELitWek11SczKWKNMo698svAJEe9xt3z' },
+                { id: 2, name: 'Halo Beam S', type: 'Fixed Deep Recessed', spec: '8W LED', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB3ZGFl3hrUbR8D3VgC6-2qy-omE0ppOgCqEhX_4LpUS0qHHWXvSF_ONBGebMNczk8tzwgOVTb0uoJCNVOJPtX00n6FcczTorBCR00odQ-g7Jdit3_XzlUKRuFDKOWyi1DyJwBP4VH_R9U2e5G1RuG0TRyL-MRvyWLYpElBzmaPKK5vXCc9H4F8eDGceRpq7czUXNBZ85-s8hXFOmJn8uVjAZLCv8qkjEqGz8yDjXS2dXWDkoqtqSNeMfXA7cql05Empv6S84rLC2EX' },
+                { id: 3, name: 'Luma Core 20', type: 'High Output Downlight', spec: '20W LED', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCRcw1I3eCUiRYZGva4EJSywF6MDU2T9w8uy0SsdjQ5rK61MvVbJQOoYpY68ORaK1VcmqCOtv6epKy5Q9mXWKn8g4JzZ1Y4vEDBRSf7-Xf1AvvqoyDmgTrifu0gcItuNMneefzU7vGrEcrYiiyQNZg4tZQtTk-sbPLzSU2gScABn77t-EqenK53UQnfgepxIISHlZpGjeOyH5pzzKAnj_gBFESfcu4ka1tLUWBp9MSolX8ZB4iKiBDXMrn3-lmGLeI4WCoimh-V9dRU' }
+            ];
+            return (
+                <div className="flex flex-col min-h-screen">
+                    <Navbar />
+                    <main className="flex-grow mx-auto max-w-[1440px] px-6 lg:px-8 py-10">
+                        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                            <div className="max-w-2xl text-left">
+                                <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-left">Architectural Downlights</h1>
+                                <p className="mt-4 text-base leading-relaxed text-gray-500">High-performance lighting solutions featuring precision optics and superior LED technology.</p>
+                            </div>
+                            <div className="flex gap-2">
+                                <Link to="/search" className="flex items-center gap-2 rounded-lg border border-border-light bg-white px-4 py-2.5 text-sm font-bold text-text-main hover:border-primary hover:text-primary transition-all shadow-sm">
+                                    <span className="material-symbols-outlined !text-[20px]">search</span> Advanced Search
+                                </Link>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                            {products.map(prod => (
+                                <div key={prod.id} className="group relative flex flex-col rounded-xl bg-white dark:bg-surface-dark transition-all duration-300 hover:shadow-2xl border border-surface-light dark:border-white/5">
+                                    <div className="relative aspect-square overflow-hidden rounded-t-xl bg-[#f8f9fa] dark:bg-white/5 flex items-center justify-center p-8">
+                                        <img src={prod.img} className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-110" />
+                                    </div>
+                                    <div className="flex flex-1 flex-col p-6 text-left">
+                                        <h3 className="text-lg font-bold group-hover:text-primary transition-colors mb-1">{prod.name}</h3>
+                                        <p className="mb-5 text-sm font-medium text-gray-500">{prod.type}</p>
+                                        <div className="mb-6 grid grid-cols-2 gap-4 border-t border-surface-light pt-5 dark:border-white/10">
+                                            <div className="flex items-center gap-2.5">
+                                                <span className="material-symbols-outlined text-primary !text-[18px]">bolt</span>
+                                                <span className="text-sm font-bold">{prod.spec}</span>
+                                            </div>
+                                            <div className="flex items-center gap-2.5">
+                                                <span className="material-symbols-outlined text-primary !text-[18px]">palette</span>
+                                                <span className="text-sm font-bold">CRI 90+</span>
+                                            </div>
+                                        </div>
+                                        <Link to="/product/1" className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-hover transition-all">
+                                            View Details <span className="material-symbols-outlined !text-[18px]">arrow_forward</span>
+                                        </Link>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const ProductDetailPage = () => (
+            <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <main className="flex-grow mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                        <div className="lg:col-span-7 flex flex-col gap-6">
+                            <div className="relative w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-surface-dark border border-border-light aspect-[4/3] group cursor-zoom-in">
+                                <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAynCaXYY8P7PCxotJbtn-zyAS8269qFnCr8-UNseTTTlSbw33Uf5pboXC8_rn0SWAV6M0SVy22Z3ljCr3JW-t7Kmo6vzMG2b8Tc2rUtiaPEp6vnOCuU4qJ07LiFr-Y3h8HiR-DDWqW2tC-79a9VdyffnAwLEer3h4s108yDJ8IpDHnEZhrKXcyniFVgo6C53rEXukcZMrUAyAdILPdJcpyRjRmFMUcyrer3vLNSWgUceI4jQMS2QLYV8MpH824jyI7a-gm6S4a6Z4E")'}}></div>
+                                <div className="absolute bottom-5 left-5 rounded-full bg-white/90 backdrop-blur px-4 py-1.5 text-[11px] font-extrabold uppercase text-green-600 shadow-xl">In Stock</div>
+                            </div>
+                        </div>
+                        <div className="lg:col-span-5 flex flex-col gap-8 text-left">
+                            <div>
+                                <span className="text-[11px] font-black uppercase text-primary bg-primary/10 px-2.5 py-1 rounded">Ryvora Premium Series</span>
+                                <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight mt-4">Lumina Pro-X LED Downlight</h1>
+                                <p className="mt-3 font-mono text-[13px] text-gray-500">SKU: RVR-DL-2400-X</p>
+                            </div>
+                            <p className="text-[15px] leading-relaxed text-gray-500">High-performance architectural downlight designed for premium commercial applications. Features superior heat dissipation and anti-glare reflector technology.</p>
+                            <div className="flex flex-col gap-5 rounded-2xl bg-surface-light dark:bg-surface-dark border border-border-light p-6 shadow-xl">
+                                <button className="flex w-full items-center justify-center gap-3 rounded-xl bg-primary py-4 px-8 text-base font-extrabold text-white shadow-lg hover:bg-primary-hover transition-all">
+                                    <span className="material-symbols-outlined">mail</span> Inquire / Contact Store
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const ContactPage = () => (
+            <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <main className="flex-grow">
+                    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 text-left">
+                        <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-6xl mb-6">Light Up Your Next Project</h1>
+                        <p className="text-xl text-gray-500 max-w-2xl mb-12">Speak to our UAE-based experts for professional electrical and lighting solutions.</p>
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                            <div className="lg:col-span-7 bg-white dark:bg-slate-800/50 rounded-2xl border border-gray-200 p-8 shadow-xl">
+                                <form className="space-y-6">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                        <input className="w-full rounded-lg border-gray-200 px-4 py-3 bg-gray-50" placeholder="Full Name" />
+                                        <input className="w-full rounded-lg border-gray-200 px-4 py-3 bg-gray-50" placeholder="Work Email" />
+                                    </div>
+                                    <textarea className="w-full rounded-lg border-gray-200 px-4 py-3 bg-gray-50 h-32" placeholder="Tell us more about your project..."></textarea>
+                                    <button type="button" className="w-full bg-primary text-white font-extrabold py-4 rounded-xl shadow-lg hover:bg-primary-hover transition-all">Send Message</button>
+                                </form>
+                            </div>
+                            <div className="lg:col-span-5 flex flex-col gap-8">
+                                <div className="flex items-start gap-5 bg-gray-50 dark:bg-slate-800 p-6 rounded-2xl border border-gray-100">
+                                    <div className="size-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0"><span className="material-symbols-outlined font-bold">call</span></div>
+                                    <div>
+                                        <p className="text-xs font-black text-primary uppercase mb-1">Sales & Support</p>
+                                        <p className="text-xl font-bold">+971 4 123 4567</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const SearchPage = () => (
+            <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <main className="flex-grow mx-auto max-w-[1440px] px-4 lg:px-10 py-8 text-left">
+                    <section className="mb-12 bg-surface-light dark:bg-surface-dark p-8 rounded-2xl border border-border-light shadow-sm">
+                        <h1 className="text-2xl font-extrabold mb-6">Find Products & Solutions</h1>
+                        <div className="flex flex-col md:flex-row gap-4">
+                            <div className="relative flex-grow">
+                                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                                <input className="block w-full pl-12 pr-4 py-4 border-slate-200 rounded-xl bg-slate-50" placeholder="Search by SKU or category..." defaultValue="LED Floodlight" />
+                            </div>
+                            <button className="bg-primary text-white font-bold px-10 rounded-xl hover:bg-primary-hover transition-all">Search</button>
+                        </div>
+                    </section>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const AdminLoginPage = () => (
+            <div className="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center justify-center p-4">
+                <div className="w-full max-w-[420px] flex flex-col gap-6">
+                    <div className="flex flex-col items-center gap-3 mb-2">
+                        <Logo className="size-8" />
+                        <h2 className="text-charcoal dark:text-white text-lg font-bold tracking-tight">Ryvora AE <span className="text-gray-400 font-normal">/ Admin</span></h2>
+                    </div>
+                    <div className="bg-white dark:bg-gray-900 shadow-2xl rounded-xl border border-gray-200 overflow-hidden">
+                        <div className="p-8 space-y-5">
+                            <h1 className="text-2xl font-bold text-center">Admin Access</h1>
+                            <input className="w-full rounded-lg border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-3" placeholder="Username" />
+                            <input className="w-full rounded-lg border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-3" placeholder="Password" type="password" />
+                            <Link to="/admin/dashboard" className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3.5 rounded-lg flex items-center justify-center gap-2 transition-all">
+                                <span className="material-symbols-outlined">lock_open</span> Secure Login
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+
+        const AdminDashboard = () => (
+            <div className="flex h-screen w-full bg-background-light dark:bg-background-dark">
+                <aside className="w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+                    <div className="flex flex-col gap-8">
+                        <div className="px-2">
+                            <h1 className="text-xl font-extrabold tracking-tight">Ryvora AE</h1>
+                            <p className="text-xs font-bold uppercase text-slate-500">Admin Panel</p>
+                        </div>
+                        <nav className="flex flex-col gap-2">
+                            <Link to="/admin/dashboard" className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border-l-4 border-primary">
+                                <span className="material-symbols-outlined">inventory_2</span> <span className="font-bold">Products</span>
+                            </Link>
+                            <Link to="/" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 transition-all">
+                                <span className="material-symbols-outlined">logout</span> <span>Logout</span>
+                            </Link>
+                        </nav>
+                    </div>
+                </aside>
+                <main className="flex-1 flex flex-col p-8 overflow-y-auto text-left">
+                    <div className="flex justify-between items-center mb-8">
+                        <h2 className="text-3xl font-extrabold">Product Management</h2>
+                        <Link to="/admin/add-product" className="bg-primary text-white font-bold py-2.5 px-6 rounded-lg shadow-lg hover:bg-primary-hover flex items-center gap-2">
+                            <span className="material-symbols-outlined">add</span> Add New Product
+                        </Link>
+                    </div>
+                    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 overflow-hidden">
+                        <table className="w-full">
+                            <thead className="bg-slate-50 border-b border-slate-200">
+                                <tr>
+                                    <th className="py-4 px-6 text-xs font-bold uppercase text-slate-500 text-left">Product Name</th>
+                                    <th className="py-4 px-6 text-xs font-bold uppercase text-slate-500 text-left">SKU</th>
+                                    <th className="py-4 px-6 text-xs font-bold uppercase text-slate-500 text-left">Status</th>
+                                    <th className="py-4 px-6 text-xs font-bold uppercase text-slate-500 text-right">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100">
+                                <tr className="hover:bg-slate-50">
+                                    <td className="py-4 px-6 font-bold">LED Downlight 10W</td>
+                                    <td className="py-4 px-6 text-slate-500 font-mono">SKU-001</td>
+                                    <td className="py-4 px-6">
+                                        <span className="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-bold">In Stock</span>
+                                    </td>
+                                    <td className="py-4 px-6 text-right font-bold">45 AED</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </main>
+            </div>
+        );
+
+        const AdminAddProduct = () => (
+            <div className="flex h-screen w-full bg-background-light dark:bg-background-dark">
+                <aside className="w-64 border-r border-slate-200 bg-white p-4">
+                     <div className="px-2 mb-8">
+                        <h1 className="text-xl font-extrabold tracking-tight">Ryvora AE</h1>
+                        <p className="text-xs font-bold uppercase text-slate-500">Admin Panel</p>
+                    </div>
+                    <nav className="flex flex-col gap-2">
+                        <Link to="/admin/dashboard" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50">
+                            <span className="material-symbols-outlined">inventory_2</span> <span>Products</span>
+                        </Link>
+                    </nav>
+                </aside>
+                <main className="flex-1 flex flex-col text-left">
+                    <header className="bg-white border-b border-slate-200 px-8 py-5 flex items-center justify-between">
+                        <h1 className="text-2xl font-bold">Add New Product</h1>
+                        <div className="flex gap-3">
+                            <Link to="/admin/dashboard" className="px-5 py-2.5 border rounded-lg hover:bg-gray-50 text-sm font-semibold">Cancel</Link>
+                            <button className="px-5 py-2.5 bg-primary text-white rounded-lg font-bold text-sm">Save Product</button>
+                        </div>
+                    </header>
+                    <div className="p-8 overflow-y-auto max-w-4xl mx-auto w-full space-y-6">
+                        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+                            <div className="flex flex-col gap-2">
+                                <span className="text-sm font-bold">Product Name *</span>
+                                <input className="w-full rounded-lg border-slate-200 px-4 py-3" placeholder="e.g. Modern Pendant Light" />
+                            </div>
+                            <div className="grid grid-cols-2 gap-6">
+                                <div className="flex flex-col gap-2">
+                                    <span className="text-sm font-bold">Price (AED) *</span>
+                                    <input className="w-full rounded-lg border-slate-200 px-4 py-3" type="number" placeholder="0.00" />
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <span className="text-sm font-bold">Category *</span>
+                                    <select className="w-full rounded-lg border-slate-200 px-4 py-3">
+                                        <option>Indoor Lighting</option>
+                                        <option>Outdoor Lighting</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        );
+
+        // --- Router Setup ---
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <ScrollToTop />
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/about" element={<AboutPage />} />
+                        <Route path="/categories" element={<CategoriesPage />} />
+                        <Route path="/products" element={<ProductsPage />} />
+                        <Route path="/product/:id" element={<ProductDetailPage />} />
+                        <Route path="/contact" element={<ContactPage />} />
+                        <Route path="/search" element={<SearchPage />} />
+                        <Route path="/admin/login" element={<AdminLoginPage />} />
+                        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                        <Route path="/admin/add-product" element={<AdminAddProduct />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const ScrollToTop = () => {
+            const { pathname } = useLocation();
+            useEffect(() => {
+                window.scrollTo(0, 0);
+            }, [pathname]);
+            return null;
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
